@@ -1,217 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laishram Amarjit | Portfolio</title>
-  <meta name="description" content="Portfolio of Laishram Amarjit, B.Tech CSE student and aspiring software developer.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laishram Amarjit</title>
+<meta name="claude:search" content="A personal developer portfolio with a bold red grid and black poster look. Visitors read about two software projects, try a small simulated approval-check console, and browse education, experience, skills and contact links in ruled rows. Huge condensed lettering, scrolling binary ticker strips and a pill-shaped photo frame give it an award-site, creative-developer feel.">
+<meta name="description" content="Laishram Amarjit: CSE student at Thapar Institute building secure backends and guardrails for AI agents. Projects, experience and contact.">
+<meta property="og:title" content="Laishram Amarjit">
+<meta property="og:description" content="CSE @ Thapar. Building secure backends and guardrails for AI agents.">
+<meta name="theme-color" content="#e2333f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2232%22 fill=%22%23e2333f%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Impact,sans-serif%22 font-size=%2228%22 text-anchor=%22middle%22 fill=%22%23120304%22%3ELA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header" id="top">
-    <nav class="navbar" aria-label="Primary navigation">
-      <a class="logo" href="#hero" aria-label="Go to home">Laishram Amarjit</a>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span>
-        <span></span>
-      </button>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Back to top">L.A</a>
+  <nav>
+    <a href="#work" data-s>Work</a>
+    <a href="#about" data-s>About</a>
+    <a href="#contact" data-s>Contact</a>
+  </nav>
+  <a class="pillbtn" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+</header>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+<div class="tick" aria-hidden="true"><div class="tick-in" data-tick></div></div>
 
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode">
-        <span class="theme-icon" aria-hidden="true">Dark</span>
-      </button>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero section" id="hero">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">B.Tech CSE Student / Software Developer</p>
-        <h1>Building clean, practical software with strong fundamentals.</h1>
-        <p class="hero-text">
-          I am a Computer Science Engineering student at Thapar Institute of Engineering and Technology,
-          focused on DSA, Java, frontend development, and building useful projects with clear execution.
-        </p>
-        <div class="hero-actions" aria-label="Profile links">
-          <a class="btn primary-btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-          <a class="btn secondary-btn" href="https://github.com/amarjit81" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn secondary-btn" href="https://www.linkedin.com/in/laishram-amarjit-a115b436b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-        <a class="email-link" href="mailto:laishram661@gmail.com">laishram661@gmail.com</a>
+<main id="top">
+  <section class="hero grid">
+    <div class="hero-copy">
+      <p class="mono tag"><span class="dot"></span>Open to SDE internships, 2027</p>
+      <h1 class="name" aria-label="Laishram Amarjit">
+        <span class="row"><span>Laishram</span></span>
+        <span class="row"><span>Amarjit</span></span>
+      </h1>
+      <p class="lede">CSE undergrad at Thapar Institute. I build backends that stay honest under pressure, lately the guardrails that decide what AI agents are allowed to do.</p>
+      <div class="meta mono">
+        <span>Imphal, Manipur → Patiala</span>
+        <span>IST <b id="clock">--:--:--</b></span>
       </div>
-
-      <figure class="hero-avatar reveal" aria-label="Laishram Amarjit profile photo">
-        <img src="profile.jpg" alt="Laishram Amarjit">
-      </figure>
-    </section>
-
-    <section class="section" id="about">
-      <div class="section-heading reveal">
-        <p class="eyebrow">About</p>
-        <h2>A disciplined developer in progress, focused on fundamentals and thoughtful interfaces.</h2>
+      <div class="cta">
+        <a class="btn dark" href="#work">See the work</a>
+        <a class="btn" href="https://github.com/amarjit81" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/laishram-amarjit-a115b436b/" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
-      <div class="split-layout">
-        <p class="about-text reveal">
-          I enjoy solving algorithmic problems, building web interfaces, and understanding how software systems are structured.
-          My current work is centered on strengthening DSA, Java OOP, JavaScript, and clean UI development through practical projects.
-        </p>
-        <div class="quick-facts reveal" aria-label="Profile highlights">
-          <div>
-            <span>CGPA</span>
-            <strong>9.45/10</strong>
-          </div>
-          <div>
-            <span>Graduation</span>
-            <strong>2028</strong>
-          </div>
-          <div>
-            <span>Focus</span>
-            <strong>SDE roles</strong>
-          </div>
-        </div>
+    </div>
+    <figure class="capsule">
+      <div class="capsule-in">
+        <img src="profile.jpg" alt="Laishram Amarjit standing in the steps of an open-air amphitheatre, wearing a black jacket and red backpack" width="800" height="1396">
       </div>
-    </section>
+      <figcaption class="mono">Thapar, Patiala</figcaption>
+    </figure>
+  </section>
 
-    <section class="section" id="skills">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Skills</p>
-        <h2>Technical areas I am actively building.</h2>
-      </div>
-      <div class="skills-grid">
-        <article class="skill-card reveal">
-          <h3>Programming</h3>
-          <p>Java, C++, OOP, DSA, Minimax Algorithm</p>
-        </article>
-        <article class="skill-card reveal">
-          <h3>Frontend</h3>
-          <p>HTML, CSS, JavaScript, responsive design, accessible UI</p>
-        </article>
-        <article class="skill-card reveal">
-          <h3>Tools</h3>
-          <p>GitHub, browser dev tools, project documentation</p>
-        </article>
-        <article class="skill-card reveal">
-          <h3>Focus Areas</h3>
-          <p>Clean code, interview preparation, practical product thinking</p>
-        </article>
-      </div>
-    </section>
+  <section class="figs" aria-label="Highlights">
+    <div><b>9.33</b><span>CGPA at Thapar, B.E. CSE</span></div>
+    <div><b>Rank 8</b><span>State rank, Class XII, CHSE Manipur</span></div>
+    <div><b>Top team</b><span>SIH 2026 internal round, PS 90</span></div>
+    <div><b>500+</b><span>Participants at URJA 2026, which I coordinated</span></div>
+  </section>
 
-    <section class="section" id="projects">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Projects</p>
-        <h2>Selected work with direct GitHub access.</h2>
-      </div>
-      <div class="projects-list">
-        <article class="project-card reveal">
-          <div>
-            <p class="project-number">01</p>
-            <h3>Lost and Found Portal</h3>
-            <p>A responsive portal concept for reporting, browsing, and matching lost or found items.</p>
-          </div>
-          <div class="project-meta">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <a class="project-link" href="https://github.com/amarjit81/lost-found-app" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
+  <section id="work" class="work grid">
+    <div class="tick inline" aria-hidden="true"><div class="tick-in" data-tick></div></div>
+    <div class="pill" aria-hidden="true"><span>W</span><span>O</span><span>R</span><span>K</span></div>
+    <h2 class="sr">Work</h2>
 
-        <article class="project-card reveal">
-          <div>
-            <p class="project-number">02</p>
-            <h3>Tic Tac Toe Game</h3>
-            <p>A Java game built with OOP principles and Minimax logic for intelligent computer moves.</p>
-          </div>
-          <div class="project-meta">
-            <span>Java</span>
-            <span>OOP</span>
-            <span>Minimax</span>
-            <a class="project-link" href="https://github.com/amarjit81/Amarjit-Tic-Tac-Toe" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div>
-            <p class="project-number">03</p>
-            <h3>Flipkart Clone Frontend</h3>
-            <p>A frontend clone focused on layout accuracy, product sections, navigation, and responsive styling.</p>
-          </div>
-          <div class="project-meta">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-            <a class="project-link" href="https://github.com/amarjit81/Amarjit-Flipkart-Clone" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
+    <article class="proj">
+      <div class="proj-head">
+        <p class="mono kind">AI agent security · 2026</p>
+        <h3>AgentShield</h3>
+        <p class="sub">An approval gateway for AI-agent tool calls. A manager approves one exact action, and nothing else can ride on that approval.</p>
       </div>
-    </section>
+      <div class="proj-body">
+        <ul class="pts">
+          <li>Every approval is bound to an exact action snapshot. At execution time the gateway re-verifies agent, action, target and arguments, so an approved ₹8,000 refund can't run as ₹80,000.</li>
+          <li>Deterministic policy with Open Policy Agent: Rego compiled to WebAssembly and evaluated in-process, after Zod validation and per-agent tool-grant checks.</li>
+          <li>SHA-256 digests of reviewed files block stale approvals (TOCTOU). Request locking plus unique execution records stop replays.</li>
+          <li>JWT in HttpOnly cookies, revocable DB sessions, RBAC, CSRF, rate limiting and self-approval blocking. Tested with Vitest and Supertest against real PostgreSQL in GitHub Actions CI.</li>
+        </ul>
 
-    <section class="section" id="education">
-      <div class="section-heading reveal">
-        <p class="eyebrow">Education</p>
-        <h2>Academic foundation in computer science.</h2>
-      </div>
-      <div class="timeline reveal">
-        <article class="timeline-item">
-          <span class="timeline-year">2028</span>
-          <div>
-            <h3>Thapar Institute of Engineering and Technology</h3>
-            <p>B.Tech in Computer Science Engineering</p>
+        <div class="console" aria-labelledby="conTitle">
+          <div class="con-top mono"><span id="conTitle">execution gate</span><span class="lights"><i></i><i></i><i></i></span></div>
+          <div class="snap mono">
+            <p class="dim">// approved snapshot</p>
+            <p>agent&nbsp;&nbsp;: refund-bot</p>
+            <p>action : REFUND</p>
+            <p>target : order A-1042</p>
+            <p>amount : ₹8,000</p>
+            <p>by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: manager-01</p>
           </div>
-          <strong>CGPA 9.45/10</strong>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-year">Class 12</span>
-          <div>
-            <h3>Senior Secondary</h3>
-            <p>Academic performance</p>
-          </div>
-          <strong>93.6%</strong>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-year">Class 10</span>
-          <div>
-            <h3>Secondary</h3>
-            <p>Academic performance</p>
-          </div>
-          <strong>92.6%</strong>
-        </article>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-      <div class="contact-panel reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Open to internships, collaborations, and software development opportunities.</h2>
-          <p class="contact-text">
-            The fastest way to reach me is by email:
-            <a href="mailto:laishram661@gmail.com">laishram661@gmail.com</a>
-          </p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn primary-btn" href="mailto:laishram661@gmail.com">Email</a>
-          <a class="btn secondary-btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-          <a class="btn secondary-btn" href="https://github.com/amarjit81" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn secondary-btn" href="https://www.linkedin.com/in/laishram-amarjit-a115b436b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <form class="exec" id="execForm">
+            <label for="execAmt" class="mono">Agent tries to execute with amount (₹)</label>
+            <div class="exec-row">
+              <input id="execAmt" name="execAmt" type="number" inputmode="numeric" value="80000" min="0">
+              <button class="btn dark" type="submit">Execute</button>
+              <button class="btn ghost" type="button" id="execReset">Reset</button>
+            </div>
+          </form>
+          <ol class="log mono" id="log" aria-live="polite"></ol>
+          <p class="note">A simulated walk-through of the execution check, with sample data. Try ₹80,000, then ₹8,000, then run it again.</p>
         </div>
       </div>
-    </section>
-  </main>
+      <div class="proj-foot">
+        <div class="chips mono"><span>React</span><span>Express</span><span>PostgreSQL</span><span>Prisma</span><span>OPA / Rego → Wasm</span><span>Zod</span><span>Vitest</span><span>GitHub Actions</span></div>
+        <div class="links">
+          <a class="btn dark" href="https://agentshield-demo.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
+          <a class="btn" href="https://github.com/amarjit81/AgentShield" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+    </article>
 
-  <footer class="footer">
-    <p>(c) 2026 Laishram Amarjit. Built with HTML, CSS, and JavaScript.</p>
-  </footer>
+    <article class="proj">
+      <div class="proj-head">
+        <p class="mono kind">Full-stack MERN · 2026</p>
+        <h3>CampusConnect</h3>
+        <p class="sub">A placement portal that replaces scattered placement emails with one place for opportunities, announcements, eligibility and applications.</p>
+      </div>
+      <div class="proj-body">
+        <ul class="pts">
+          <li>Role-based dashboards for students and the Training &amp; Placement Cell, secured with JWT authentication and protected routes across three core modules.</li>
+          <li>Eligibility checks that tell a student exactly which criteria they miss, instead of a silent "not eligible".</li>
+          <li>REST APIs for search, filtering, bookmarks and application-stage tracking, with upcoming interview details.</li>
+        </ul>
+        <div class="flow" aria-label="Application stages">
+          <p class="mono dim">application stages</p>
+          <ol>
+            <li>Opportunity posted</li>
+            <li>Eligibility checked</li>
+            <li>Applied</li>
+            <li>Shortlisted</li>
+            <li>Interview</li>
+          </ol>
+        </div>
+      </div>
+      <div class="proj-foot">
+        <div class="chips mono"><span>MongoDB</span><span>Express</span><span>React</span><span>Node.js</span><span>JWT</span><span>REST</span></div>
+        <div class="links">
+          <a class="btn dark" href="https://campusconnect-frontend-chi.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+          <a class="btn" href="https://github.com/amarjit81/CampusConnect-placement-portal" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
 
-  <script src="script.js"></script>
+  <section id="about" class="about">
+    <div class="panel side" aria-hidden="true">
+      <p class="arc" id="arc">Beyond the build</p>
+      <p class="mono small">binary <span id="bin">0000</span></p>
+    </div>
+    <div class="panel main">
+      <h2>A bit more about me</h2>
+      <dl class="rows">
+        <div><dt class="mono">Info</dt><dd><p>Hi, I'm Amarjit. I grew up in Imphal, Manipur, and I'm in my third year of B.E. Computer Science at Thapar Institute in Patiala. I care about fundamentals: DSA, clean APIs, and systems that fail closed instead of failing quietly.</p></dd></div>
+        <div><dt class="mono">Education</dt><dd>
+          <ul class="list">
+            <li><b>Thapar Institute of Engineering and Technology</b><span>B.E. CSE · CGPA 9.33/10 · 2024–2028</span></li>
+            <li><b>Xtra Edge School, Imphal</b><span>Class XII · 93.6% · State Rank 8, CHSE Manipur · 2023</span></li>
+            <li><b>Tiny Tots' Unique School, Imphal</b><span>Class X · 92.6% · 2021</span></li>
+          </ul></dd></div>
+        <div><dt class="mono">Experience</dt><dd>
+          <ul class="list">
+            <li><b>Smart India Hackathon 2026</b><span>Software Developer · Aug–Sep 2026. Built KalaSetu (Hands2Market), a Flutter app for Problem Statement 90. Our team was picked as the top team for that problem statement in Thapar's internal round.</span></li>
+            <li><b>Hack Helix 2026</b><span>Finalist</span></li>
+          </ul></dd></div>
+        <div><dt class="mono">Leadership</dt><dd>
+          <ul class="list">
+            <li><b>URJA 2026, Sports Coordinator</b><span>Ran 10+ events with 500+ participants at Thapar's inter-college sports fest. Led 15 volunteers across scheduling and venue logistics.</span></li>
+          </ul></dd></div>
+        <div><dt class="mono">Stack</dt><dd>
+          <div class="skills">
+            <p><i>Languages</i>C, C++, JavaScript, HTML, CSS, SQL</p>
+            <p><i>Frameworks</i>React, Node.js, Express.js, Prisma</p>
+            <p><i>Databases</i>PostgreSQL, MySQL, MongoDB</p>
+            <p><i>Tools</i>Git, GitHub, GitHub Actions, VS Code, Vercel, Vitest, Hoppscotch</p>
+            <p><i>Concepts</i>DSA, OOP, DBMS, Computer Networks, Operating Systems, REST APIs</p>
+          </div></dd></div>
+        <div><dt class="mono">Off the clock</dt><dd><p>Cinematography and badminton.</p></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" class="contact grid">
+    <p class="mono kind">Let's talk</p>
+    <h2 class="big"><span>Say</span> <span>hello</span></h2>
+    <div class="mail">
+      <a href="mailto:laishram661@gmail.com" class="addr">laishram661@gmail.com</a>
+      <button class="btn dark" type="button" id="copyMail">Copy email</button>
+    </div>
+    <div class="cta">
+      <a class="btn" href="https://github.com/amarjit81" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://www.linkedin.com/in/laishram-amarjit-a115b436b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="tick" aria-hidden="true"><div class="tick-in" data-tick></div></div>
+  <p class="mono">© 2026 Laishram Amarjit · Built by hand, hosted on Vercel</p>
+</footer>
+
+<script src="script.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

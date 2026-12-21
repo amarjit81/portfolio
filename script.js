@@ -1,106 +1,89 @@
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-const themeToggle = document.getElementById("themeToggle");
-const themeIcon = document.querySelector(".theme-icon");
-const navItems = document.querySelectorAll(".nav-links a, .logo");
-const revealElements = document.querySelectorAll(".reveal");
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)");
+{
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function closeMenu() {
-  navLinks.classList.remove("open");
-  document.body.classList.remove("menu-open");
-  menuToggle.setAttribute("aria-expanded", "false");
-}
-
-function setTheme(theme, shouldStore = true) {
-  document.documentElement.setAttribute("data-theme", theme);
-
-  if (shouldStore) {
-    localStorage.setItem("portfolio-theme", theme);
-  }
-
-  const isDark = theme === "dark";
-  themeIcon.textContent = isDark ? "Light" : "Dark";
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-}
-
-const savedTheme = localStorage.getItem("portfolio-theme");
-setTheme(savedTheme || (prefersDarkMode.matches ? "dark" : "light"), Boolean(savedTheme));
-
-prefersDarkMode.addEventListener("change", function (event) {
-  if (!localStorage.getItem("portfolio-theme")) {
-    setTheme(event.matches ? "dark" : "light", false);
-  }
-});
-
-menuToggle.addEventListener("click", function () {
-  const isOpen = navLinks.classList.toggle("open");
-  document.body.classList.toggle("menu-open", isOpen);
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-
-themeToggle.addEventListener("click", function () {
-  const currentTheme = document.documentElement.getAttribute("data-theme");
-  setTheme(currentTheme === "dark" ? "light" : "dark");
-});
-
-navItems.forEach(function (item) {
-  item.addEventListener("click", function (event) {
-    const targetId = item.getAttribute("href");
-
-    if (targetId && targetId.startsWith("#")) {
-      event.preventDefault();
-      const target = document.querySelector(targetId);
-
-      if (target) {
-        target.scrollIntoView({
-          behavior: prefersReducedMotion.matches ? "auto" : "smooth",
-          block: "start"
-        });
-        history.pushState(null, "", targetId);
-      }
+  // Binary ticker strips: random bits and //// runs, doubled so the CSS loop is seamless.
+  const bits = n => Array.from({ length: n }, () => (Math.random() < 0.5 ? 0 : 1)).join("");
+  const strip = () => {
+    const parts = [];
+    for (let i = 0; i < 6; i++) {
+      parts.push(bits(28 + ((i * 7) % 14)), "/".repeat(36), i % 3 === 1 ? "LAISHRAM AMARJIT" : bits(16), "/".repeat(24));
     }
-
-    closeMenu();
+    return parts.map(p => `<span>${p}</span>`).join("");
+  };
+  document.querySelectorAll("[data-tick]").forEach(el => {
+    const s = strip();
+    el.innerHTML = s + s;
   });
-});
 
-document.addEventListener("click", function (event) {
-  const clickedInsideNav = event.target.closest(".navbar");
+  // Live clock in India Standard Time.
+  const clock = document.getElementById("clock");
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const tickClock = () => { clock.textContent = fmt.format(new Date()); };
+  tickClock();
+  setInterval(tickClock, 1000);
 
-  if (!clickedInsideNav && navLinks.classList.contains("open")) {
-    closeMenu();
-  }
-});
+  // Small binary counter in the about panel.
+  const bin = document.getElementById("bin");
+  let count = 0;
+  if (!calm) setInterval(() => { count = (count + 1) % 16; bin.textContent = count.toString(2).padStart(4, "0"); }, 700);
 
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && navLinks.classList.contains("open")) {
-    closeMenu();
-  }
-});
-
-if (prefersReducedMotion.matches) {
-  revealElements.forEach(function (element) {
-    element.classList.add("is-visible");
+  // Text scramble on nav hover.
+  const glyphs = "01/<>#*_";
+  document.querySelectorAll("[data-s]").forEach(a => {
+    const final = a.textContent;
+    let timer = null;
+    a.addEventListener("mouseenter", () => {
+      if (calm) return;
+      let frame = 0;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        a.textContent = final.split("").map((c, i) => (i < frame / 2 ? c : glyphs[Math.floor(Math.random() * glyphs.length)])).join("");
+        if (++frame > final.length * 2) { clearInterval(timer); a.textContent = final; }
+      }, 30);
+    });
   });
-} else {
-  const revealObserver = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      rootMargin: "0px 0px -8% 0px",
-      threshold: 0.12
+
+  // AgentShield execution-gate simulation (sample data, runs only in the browser).
+  const approved = { agent: "refund-bot", action: "REFUND", target: "order A-1042", amount: 8000 };
+  let executed = false;
+  const log = document.getElementById("log");
+  const form = document.getElementById("execForm");
+  const amt = document.getElementById("execAmt");
+  const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+  const say = (cls, text) => {
+    const li = document.createElement("li");
+    li.className = cls;
+    li.textContent = text;
+    log.appendChild(li);
+    while (log.children.length > 4) log.removeChild(log.firstChild);
+  };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const n = Number(amt.value);
+    if (!Number.isFinite(n) || amt.value === "") { say("warn", "400 INVALID · amount must be a number"); return; }
+    if (executed) { say("warn", "409 REPLAY · request already executed, second run refused"); return; }
+    if (n !== approved.amount) {
+      say("bad", `403 MISMATCH · approved ${inr(approved.amount)}, got ${inr(n)} · blocked, audit logged`);
+      return;
     }
-  );
+    executed = true;
+    say("ok", `200 EXECUTED · ${inr(n)} matches the snapshot · receipt saved`);
+  });
+  document.getElementById("execReset").addEventListener("click", () => {
+    executed = false;
+    log.textContent = "";
+    amt.value = "80000";
+  });
 
-  revealElements.forEach(function (element) {
-    revealObserver.observe(element);
+  // Copy email.
+  const copyBtn = document.getElementById("copyMail");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("laishram661@gmail.com");
+      copyBtn.textContent = "Copied";
+    } catch {
+      copyBtn.textContent = "Select the address to copy";
+    }
+    setTimeout(() => { copyBtn.textContent = "Copy email"; }, 2000);
   });
 }
