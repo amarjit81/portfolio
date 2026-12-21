@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laishram Amarjit</title>
-<meta name="claude:search" content="A personal developer portfolio with a bold red grid and black poster look. Visitors read about two software projects, try a small simulated approval-check console, and browse education, experience, skills and contact links in ruled rows. Huge condensed lettering, scrolling binary ticker strips and a pill-shaped photo frame give it an award-site, creative-developer feel.">
+<meta name="claude:search" content="A personal developer portfolio with a bold red grid and black poster look. Visitors read about two software projects, try a small simulated approval-check console, and browse education, experience, skills and contact links in ruled rows. Huge condensed lettering, an intro counter loader, smooth scrolling, a custom cursor, scroll-driven letter animations and scrolling binary ticker strips give it an award-site, creative-developer feel.">
 <meta name="description" content="Laishram Amarjit: CSE student at Thapar Institute building secure backends and guardrails for AI agents. Projects, experience and contact.">
 <meta property="og:title" content="Laishram Amarjit">
 <meta property="og:description" content="CSE @ Thapar. Building secure backends and guardrails for AI agents.">
@@ -14,8 +14,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-top mono"><span>Laishram Amarjit</span><span>Portfolio · 2026</span></div>
+  <div class="ld-bits mono" id="ldBits"></div>
+  <div class="ld-num" id="ldNum">000</div>
+  <div class="ld-bar"><i id="ldBar"></i></div>
+</div>
+<div class="wipe" id="wipe" aria-hidden="true"><div class="wipe-in mono" id="wipeTxt"></div></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curTxt"></span></div>
+<div class="cur-dot" id="curDot" aria-hidden="true"></div>
 
 <header class="bar">
   <a class="logo" href="#top" aria-label="Back to top">L.A</a>
@@ -57,21 +67,25 @@
   </section>
 
   <section class="figs" aria-label="Highlights">
-    <div><b>9.33</b><span>CGPA at Thapar, B.E. CSE</span></div>
-    <div><b>Rank 8</b><span>State rank, Class XII, CHSE Manipur</span></div>
-    <div><b>Top team</b><span>SIH 2026 internal round, PS 90</span></div>
-    <div><b>500+</b><span>Participants at URJA 2026, which I coordinated</span></div>
+    <div><b data-count="9.33" data-dec="2">9.33</b><span>CGPA at Thapar, B.E. CSE</span></div>
+    <div><b data-scramble>Rank 8</b><span>State rank, Class XII, CHSE Manipur</span></div>
+    <div><b data-scramble>Top team</b><span>SIH 2026 internal round, PS 90</span></div>
+    <div><b data-count="500" data-suf="+">500+</b><span>Participants at URJA 2026, which I coordinated</span></div>
   </section>
 
   <section id="work" class="work grid">
-    <div class="tick inline" aria-hidden="true"><div class="tick-in" data-tick></div></div>
-    <div class="pill" aria-hidden="true"><span>W</span><span>O</span><span>R</span><span>K</span></div>
+    <div class="work-intro">
+      <div class="tick inline" aria-hidden="true"><div class="tick-in" data-tick></div></div>
+      <p class="mono wi-l" aria-hidden="true">[ selected projects ]</p>
+      <div class="pill" aria-hidden="true"><span>W</span><span>O</span><span>R</span><span>K</span></div>
+      <p class="mono wi-r" aria-hidden="true">scroll ↓</p>
+    </div>
     <h2 class="sr">Work</h2>
 
-    <article class="proj">
+    <article class="proj" data-cursor="Explore">
       <div class="proj-head">
         <p class="mono kind">AI agent security · 2026</p>
-        <h3>AgentShield</h3>
+        <h3 data-scramble>AgentShield</h3>
         <p class="sub">An approval gateway for AI-agent tool calls. A manager approves one exact action, and nothing else can ride on that approval.</p>
       </div>
       <div class="proj-body">
@@ -113,10 +127,10 @@
       </div>
     </article>
 
-    <article class="proj">
+    <article class="proj" data-cursor="Explore">
       <div class="proj-head">
         <p class="mono kind">Full-stack MERN · 2026</p>
-        <h3>CampusConnect</h3>
+        <h3 data-scramble>CampusConnect</h3>
         <p class="sub">A placement portal that replaces scattered placement emails with one place for opportunities, announcements, eligibility and applications.</p>
       </div>
       <div class="proj-body">
@@ -185,7 +199,7 @@
 
   <section id="contact" class="contact grid">
     <p class="mono kind">Let's talk</p>
-    <h2 class="big"><span>Say</span> <span>hello</span></h2>
+    <h2 class="big" aria-label="Say hello"><span class="w">Say</span> <span class="w">hello</span></h2>
     <div class="mail">
       <a href="mailto:laishram661@gmail.com" class="addr">laishram661@gmail.com</a>
       <button class="btn dark" type="button" id="copyMail">Copy email</button>
@@ -203,6 +217,9 @@
   <p class="mono">© 2026 Laishram Amarjit · Built by hand, hosted on Vercel</p>
 </footer>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="script.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
